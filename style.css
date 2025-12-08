@@ -1,0 +1,203 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page background + centering */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1F2344;
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main container */
+.container {
+    width: 420px;
+    padding: 30px;
+    background-color: #2A2E52;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* Heading */
+.container h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* Input + Button wrapper */
+.input-wrapper {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Input field */
+.inputbar {
+    flex: 1;
+    padding: 12px 18px;
+    border: none;
+    outline: none;
+    border-radius: 50px;
+    background-color: #32375C;
+    color: #fff;
+    font-size: 16px;
+
+    border: 1px solid #444B7A;
+    box-shadow: inset 2px 2px 5px #2A2E52,
+                inset -5px -5px 10px #3C4268;
+}
+
+.inputbar::placeholder {
+    color: #A5A7B5;
+}
+
+/* Add button */
+.input-wrapper button {
+    padding: 12px 20px;
+    border: none;
+    outline: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.input-wrapper button:hover {
+    background-color: #45a049;
+}
+
+/* Task container */
+.taks-container {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* UL created by JS */
+.taks-container ul {
+    width: 100%;
+    padding: 0;
+}
+
+/* ==== TASK CARD USING CSS GRID (Fixes all overflow issues) ==== */
+.taks-container ul li {
+    list-style: none;
+    background-color: #32375C;
+    padding: 18px 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 2px 2px 5px #2A2E52,
+                -5px -5px 10px #3C4268;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+/* When editing, switch to flex layout for li */
+.taks-container ul li.editing {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* Edit mode row: input + buttons */
+.edit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.edit-row .inputbar {
+    flex: 1;
+    min-width: 0;
+}
+
+.edit-row .edit-btn,
+.edit-row .delete-btn {
+    min-width: 65px;
+    margin-left: 0;
+    white-space: nowrap;
+    text-align: center;
+}
+
+
+/* TASK TEXT */
+.taks-container ul li span {
+    font-size: 18px;
+    color: #E6E7EB;
+
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+
+    display: block;
+    max-width: 100%;
+}
+
+/* Edit + Delete buttons */
+.taks-container ul li .edit-btn,
+.taks-container ul li .delete-btn {
+    padding: 8px 14px;
+    font-size: 15px;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    min-width: 65px; /* Prevent shrinking → FIXES overflow */
+    text-align: center;
+}
+
+/* Edit Button */
+.edit-btn {
+    background-color: grey;
+    white-space: nowrap; 
+}
+.edit-btn:hover {
+    background-color: #8d8d8d;
+}
+
+/* Delete Button */
+.delete-btn {
+    background-color: #FF5C5C;
+    white-space: nowrap; 
+}
+.delete-btn:hover {
+    background-color: #e34b4b;
+}
+
+/* Completed task style */
+.done {
+    text-decoration: line-through;
+    color: #A5A7B5;
+}
+
+.notdone {
+    color: #E6E7EB;
+}
+.cancel-btn {
+    white-space: nowrap;
+}
+.delete-btn {
+    min-width: 70px;
+}
+.edit-btn {
+    min-width: 70px;
+}
